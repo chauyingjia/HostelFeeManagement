@@ -1,1 +1,582 @@
-/* Enter your custom styles here */
+/* Header Styles */
+.header-bar {
+    background-color: #4a6fa5;
+    color: white;
+    padding: 12px 16px;
+}
+
+.page-title {
+    color: white;
+    font-weight: bold;
+}
+
+.header-icon {
+    margin: 0 8px;
+    cursor: pointer;
+}
+
+.user-avatar {
+    margin-left: 12px;
+}
+
+.logo-icon {
+    cursor: pointer;
+}
+
+/* Main Container */
+.main-container {
+    padding: 24px;
+    background-color: #f5f5f5;
+}
+
+/* Welcome Section */
+.welcome-section {
+    margin-bottom: 24px;
+}
+
+.welcome-content {
+    width: 100%;
+}
+
+.welcome-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+/* Status Cards */
+.status-cards-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.status-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    gap: 12px;
+}
+
+.active-card {
+    border-left: 4px solid #52B788;
+}
+
+.checkout-card {
+    border-left: 4px solid #FF9800;
+}
+
+.pending-card {
+    border-left: 4px solid #2196F3;
+}
+
+.outstanding-card {
+    border-left: 4px solid #F44336;
+}
+
+.card-icon {
+    color: #666;
+}
+
+.card-status {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 8px 0;
+    color: #333;
+}
+
+.card-label {
+    font-size: 12px;
+    color: #999;
+    margin: 0;
+}
+
+.card-content {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* Feature Row */
+.feature-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.feature-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 300px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    gap: 16px;
+}
+
+.maintenance-card {
+    background: linear-gradient(135deg, #1E5BA8 0%, #2A7FBC 100%);
+    color: white;
+}
+
+.maintenance-card .feature-title,
+.maintenance-card .feature-description,
+.maintenance-card .maintenance-count,
+.maintenance-card .maintenance-number {
+    color: white;
+}
+
+.maintenance-card .view-button {
+    background-color: white;
+    color: #1E5BA8;
+}
+
+.apply-card {
+    background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+    color: white;
+}
+
+.apply-card .feature-title,
+.apply-card .feature-description,
+.apply-card .info-label,
+.apply-card .info-value {
+    color: white;
+}
+
+.apply-card .view-button {
+    background-color: white;
+    color: #4CAF50;
+}
+
+.checkin-card {
+    background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+    color: white;
+}
+
+.checkin-card .feature-title,
+.checkin-card .feature-description,
+.checkin-card .room-info,
+.checkin-card .checkin-date,
+.checkin-card .time-label,
+.checkin-card .time-value {
+    color: white;
+}
+
+.checkin-card .view-button {
+    background-color: white;
+    color: #FF9800;
+}
+
+.financial-card {
+    background: linear-gradient(135deg, #F44336 0%, #EF5350 100%);
+    color: white;
+}
+
+.financial-card .feature-title,
+.financial-card .feature-description,
+.financial-card .payment-text,
+.financial-card .payment-note,
+.financial-card .fee-label,
+.financial-card .fee-amount {
+    color: white;
+}
+
+.financial-card .payment-button {
+    background-color: white;
+    color: #F44336;
+}
+
+.card-header {
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.feature-icon {
+    color: inherit;
+}
+
+.feature-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.feature-description {
+    font-size: 12px;
+    margin: 0;
+    opacity: 0.8;
+}
+
+.view-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Maintenance List */
+.maintenance-list {
+    gap: 8px;
+}
+
+.maintenance-item {
+    gap: 8px;
+    align-items: center;
+}
+
+.maintenance-count {
+    flex: 1;
+}
+
+.maintenance-number {
+    font-weight: bold;
+    text-align: right;
+}
+
+.status-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.status-icon.pending {
+    color: #FF9800;
+}
+
+.status-icon.progress {
+    color: #2196F3;
+}
+
+.status-icon.completed {
+    color: #4CAF50;
+}
+
+/* Application Info */
+.application-info {
+    gap: 12px;
+}
+
+.info-section {
+    gap: 4px;
+}
+
+.info-label {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.info-value {
+    font-size: 13px;
+}
+
+.status-approved {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.next-session {
+    color: #FFE082;
+}
+
+/* Check-in Info */
+.checkin-info {
+    gap: 8px;
+}
+
+.status-message {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.status-message.closed {
+    color: #FFE082;
+}
+
+.room-info {
+    font-size: 13px;
+}
+
+.checkin-date {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.entry-times {
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.time-label {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.time-value {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Financial Info */
+.financial-info {
+    gap: 8px;
+}
+
+.payment-status {
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.payment-text {
+    font-size: 14px;
+}
+
+.payment-text.paid {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.payment-note {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.fee-breakdown {
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.fee-row {
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.fee-label {
+    flex: 1;
+}
+
+.fee-amount {
+    text-align: right;
+    font-weight: bold;
+}
+
+/* ===== FINANCIAL STATUS PAGE STYLES ===== */
+
+.page-container {
+    padding: 24px;
+    gap: 24px;
+    background-color: #f5f5f5;
+}
+
+.breadcrumb {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.breadcrumb-link {
+    color: #2196F3;
+    text-decoration: none;
+}
+
+.breadcrumb-link:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    color: #999;
+    font-size: 12px;
+    margin: 0;
+}
+
+.breadcrumb-current {
+    color: #333;
+    font-size: 12px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.make-payment-btn {
+    width: 100%;
+    height: 44px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #1E5BA8;
+    color: white;
+}
+
+.section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 24px;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.amount-box {
+    gap: 8px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.amount-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #1E5BA8;
+    margin: 0;
+}
+
+.fee-table {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    gap: 0;
+}
+
+.fee-header {
+    background-color: #f5f5f5;
+    padding: 12px 16px;
+    justify-content: space-between;
+    border-bottom: 1px solid #e0e0e0;
+    font-weight: bold;
+}
+
+.fee-row {
+    padding: 12px 16px;
+    justify-content: space-between;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.fee-total {
+    padding: 12px 16px;
+    justify-content: space-between;
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.fee-label {
+    color: #333;
+    font-size: 13px;
+}
+
+.fee-value {
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pay-button {
+    width: 100%;
+    height: 44px;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: #1E5BA8;
+    color: white;
+}
+
+.note-text {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    margin: 0;
+    font-style: italic;
+}
+
+/* Summary Cards */
+.summary-cards {
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 24px 0;
+}
+
+.summary-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    gap: 8px;
+}
+
+.summary-card .card-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+}
+
+.total-card {
+    border-top: 4px solid #F9A825;
+}
+
+.pending-card {
+    border-top: 4px solid #F44336;
+}
+
+.card-amount {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.card-label {
+    font-size: 12px;
+    color: #999;
+    margin: 0;
+}
+
+/* Payment History Section */
+.payment-history-section {
+    margin-top: 32px;
+    padding-bottom: 32px;
+}
+
+.payment-table {
+    background-color: white;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table-header {
+    font-weight: bold;
+    color: #333;
+    font-size: 13px;
+    margin: 0;
+}
+
+.table-cell {
+    color: #666;
+    font-size: 13px;
+    margin: 0;
+}
+
+.table-cell.amount {
+    font-weight: 500;
+    text-align: right;
+}
+
+.table-cell.status {
+    text-align: center;
+}
+
+.edit-btn {
+    color: #2196F3;
+}

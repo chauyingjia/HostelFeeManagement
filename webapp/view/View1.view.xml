@@ -1,6 +1,121 @@
 <mvc:View controllerName="hostelfeemanagement.controller.View1"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+    <Page id="page" title="Financial Status" showNavButton="true" navButtonPress="onNavBack">
+        <customHeader>
+            <Bar id="header" class="header-bar">
+                <contentLeft>
+                    <Button icon="sap-icon://nav-back" press="onNavBack" type="Transparent"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Hostel Management System" class="page-title"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <ScrollContainer height="100%" width="100%" horizontal="false" vertical="true" focusable="false">
+            <VBox class="page-container">
+                <!-- Breadcrumb -->
+                <HBox class="breadcrumb">
+                    <Link text="Home" press="onNavBack" class="breadcrumb-link"/>
+                    <Text text="/" class="breadcrumb-separator"/>
+                    <Text text="Hostel Management System" class="breadcrumb-separator"/>
+                    <Text text="/" class="breadcrumb-separator"/>
+                    <Text text="Financial Status" class="breadcrumb-current"/>
+                </HBox>
+
+                <!-- Make Payment Button -->
+                <Button text="Make Payment" type="Emphasized" class="make-payment-btn" press="onMakePayment"/>
+
+                <!-- Outstanding Balance Section -->
+                <VBox class="section">
+                    <VBox class="amount-box">
+                        <Title level="H2" text="Outstanding Balance" class="section-title"/>
+                        <Title level="H1" text="RM 777.00" class="amount-value"/>
+                    </VBox>
+
+                    <!-- Fee Breakdown -->
+                    <VBox class="fee-table">
+                        <HBox class="fee-header">
+                            <Text text="Hostel Fees" class="fee-label"/>
+                            <Text text="RM 762.00" class="fee-value"/>
+                        </HBox>
+                        <HBox class="fee-row">
+                            <Text text="Electric Charges" class="fee-label"/>
+                            <Text text="RM 15.00" class="fee-value"/>
+                        </HBox>
+                        <HBox class="fee-total">
+                            <Text text="Total" class="fee-label"/>
+                            <Text text="RM 777.00" class="fee-value"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Payment Button -->
+                    <Button text="Pay Full Amount (RM 777.00)" type="Emphasized" class="pay-button" width="100%" press="onPayFullAmount"/>
+                    <Text text="Note: Payment must be made in full amount" class="note-text"/>
+                </VBox>
+
+                <!-- Right Column Cards -->
+                <HBox class="summary-cards">
+                    <VBox class="summary-card total-card">
+                        <Image src="sap-icon://payment" height="32px" width="32px" class="card-icon"/>
+                        <Text text="RM 777.00" class="card-amount"/>
+                        <Text text="Total Outstanding" class="card-label"/>
+                    </VBox>
+
+                    <VBox class="summary-card pending-card">
+                        <Text text="1" class="card-amount"/>
+                        <Text text="Pending Payments" class="card-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Recent Payment History Section -->
+                <VBox class="section payment-history-section">
+                    <Title level="H2" text="Recent Payment History" class="section-title"/>
+                    
+                    <Table id="paymentTable" class="payment-table" width="100%">
+                        <headerToolbar>
+                            <Toolbar>
+                                <Title text="Payment Records" level="H3"/>
+                            </Toolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column>
+                                <Text text="Session" class="table-header"/>
+                            </Column>
+                            <Column hAlign="End">
+                                <Text text="Outstanding (RM)" class="table-header"/>
+                            </Column>
+                            <Column>
+                                <Text text="Status" class="table-header"/>
+                            </Column>
+                            <Column>
+                                <Text text="Details" class="table-header"/>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <Text text="202520261" class="table-cell"/>
+                                <Text text="777.00" class="table-cell amount"/>
+                                <ObjectStatus text="UNPAID" state="Error" class="table-cell status"/>
+                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn"/>
+                            </ColumnListItem>
+                            <ColumnListItem>
+                                <Text text="202420252" class="table-cell"/>
+                                <Text text="0.00" class="table-cell amount"/>
+                                <ObjectStatus text="PAID" state="Success" class="table-cell status"/>
+                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn"/>
+                            </ColumnListItem>
+                            <ColumnListItem>
+                                <Text text="202420251" class="table-cell"/>
+                                <Text text="0.00" class="table-cell amount"/>
+                                <ObjectStatus text="PAID" state="Success" class="table-cell status"/>
+                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn"/>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+            </VBox>
+        </ScrollContainer>
     </Page>
 </mvc:View>

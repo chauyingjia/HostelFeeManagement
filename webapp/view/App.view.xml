@@ -1,7 +1,188 @@
 <mvc:View controllerName="hostelfeemanagement.controller.App"
     displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <App id="app">
+        <Page id="mainPage" showHeader="true">
+            <customHeader>
+                <Bar id="header" class="header-bar">
+                    <contentLeft>
+                        <Image src="sap-icon://home" height="24px" width="24px" class="logo-icon"/>
+                    </contentLeft>
+                    <contentMiddle>
+                        <Title text="Hostel Management System Portal" class="page-title"/>
+                    </contentMiddle>
+                    <contentRight>
+                        <HBox>
+                            <Image src="sap-icon://user-settings" height="24px" width="24px" class="header-icon"/>
+                            <Image src="sap-icon://message-warning" height="24px" width="24px" class="header-icon"/>
+                            <Image src="sap-icon://bell" height="24px" width="24px" class="header-icon"/>
+                            <Avatar initials="AH" backgroundColor="sap-theme-complementary-1" class="user-avatar"/>
+                        </HBox>
+                    </contentRight>
+                </Bar>
+            </customHeader>
+            <ScrollContainer height="100%" width="100%" horizontal="false" vertical="true" focusable="false">
+                <VBox class="main-container">
+                    <!-- Welcome section -->
+                    <HBox class="welcome-section">
+                        <VBox class="welcome-content">
+                            <Title level="H1" text="Welcome back, Ahmad bin Hassan (AI210023)" class="welcome-title"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Status Cards -->
+                    <HBox class="status-cards-row">
+                        <!-- Active Status Card -->
+                        <VBox class="status-card active-card">
+                            <Image src="sap-icon://home" height="32px" width="32px" class="card-icon"/>
+                            <Title level="H2" text="Active" class="card-status"/>
+                            <Text text="Hostel Status" class="card-label"/>
+                            <Text text="Room A 204" class="card-content"/>
+                        </VBox>
+
+                        <!-- Checked Out Card -->
+                        <VBox class="status-card checkout-card">
+                            <Image src="sap-icon://pending" height="32px" width="32px" class="card-icon"/>
+                            <Title level="H2" text="Checked Out" class="card-status"/>
+                            <Text text="Current Status" class="card-label"/>
+                            <Text text="Since: Jan 5, 2024" class="card-content"/>
+                        </VBox>
+
+                        <!-- Pending Tickets Card -->
+                        <VBox class="status-card pending-card">
+                            <Image src="sap-icon://information" height="32px" width="32px" class="card-icon"/>
+                            <Title level="H2" text="1" class="card-status"/>
+                            <Text text="Pending Tickets" class="card-label"/>
+                            <Text text="Maintenance Requests" class="card-content"/>
+                        </VBox>
+
+                        <!-- Outstanding Card -->
+                        <VBox class="status-card outstanding-card">
+                            <Image src="sap-icon://payment" height="32px" width="32px" class="card-icon"/>
+                            <Title level="H2" text="RM 777.00" class="card-status"/>
+                            <Text text="Outstanding" class="card-label"/>
+                            <Text text="Payment Due" class="card-content"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Feature Cards Row 1 -->
+                    <HBox class="feature-row">
+                        <!-- Maintenance Request Card -->
+                        <VBox class="feature-card maintenance-card">
+                            <HBox class="card-header">
+                                <Image src="sap-icon://wrench" height="28px" width="28px" class="feature-icon"/>
+                                <VBox>
+                                    <Title level="H3" text="Maintenance Request" class="feature-title"/>
+                                    <Text text="Report hostel facility issues" class="feature-description"/>
+                                </VBox>
+                            </HBox>
+                            <VBox class="maintenance-list">
+                                <HBox class="maintenance-item">
+                                    <Image src="sap-icon://status-negative" height="16px" width="16px" class="status-icon pending"/>
+                                    <Text text="Pending Requests" class="maintenance-count"/>
+                                    <Text text="0" class="maintenance-number"/>
+                                </HBox>
+                                <HBox class="maintenance-item">
+                                    <Image src="sap-icon://status-in-process" height="16px" width="16px" class="status-icon progress"/>
+                                    <Text text="In Progress" class="maintenance-count"/>
+                                    <Text text="0" class="maintenance-number"/>
+                                </HBox>
+                                <HBox class="maintenance-item">
+                                    <Image src="sap-icon://status-positive" height="16px" width="16px" class="status-icon completed"/>
+                                    <Text text="Completed" class="maintenance-count"/>
+                                    <Text text="1" class="maintenance-number"/>
+                                </HBox>
+                            </VBox>
+                            <Button text="View Maintenance Dashboard" type="Default" class="view-button" press="onViewMaintenance"/>
+                        </VBox>
+
+                        <!-- Apply Hostel Card -->
+                        <VBox class="feature-card apply-card">
+                            <HBox class="card-header">
+                                <Image src="sap-icon://home" height="28px" width="28px" class="feature-icon"/>
+                                <VBox>
+                                    <Title level="H3" text="Apply Hostel" class="feature-title"/>
+                                    <Text text="Submit hostel accommodation application" class="feature-description"/>
+                                </VBox>
+                            </HBox>
+                            <VBox class="application-info">
+                                <VBox class="info-section">
+                                    <Text text="Current Application" class="info-label"/>
+                                    <Text text="Status: Approved" class="info-value status-approved"/>
+                                    <Text text="Room: A-204" class="info-value"/>
+                                    <Text text="Academic Year: 2023/2024" class="info-value"/>
+                                </VBox>
+                                <VBox class="info-section">
+                                    <Text text="Next Application Period:" class="info-label"/>
+                                    <Text text="Session 2024/2025 - Opens May 1, 2024" class="info-value next-session"/>
+                                </VBox>
+                            </VBox>
+                            <Button text="View Room Availability" type="Default" class="view-button" press="onViewRoomAvailability"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Feature Cards Row 2 -->
+                    <HBox class="feature-row">
+                        <!-- Digital Check In/Out Card -->
+                        <VBox class="feature-card checkin-card">
+                            <HBox class="card-header">
+                                <Image src="sap-icon://arrow-right" height="28px" width="28px" class="feature-icon"/>
+                                <VBox>
+                                    <Title level="H3" text="Digital Check In/Out" class="feature-title"/>
+                                    <Text text="Manage your hostel check-in status" class="feature-description"/>
+                                </VBox>
+                            </HBox>
+                            <VBox class="checkin-info">
+                                <Text text="Checked in System Closed" class="status-message closed"/>
+                                <Text text="Room A-204" class="room-info"/>
+                                <Text text="Check-in Date Available: Jan 5, 2025" class="checkin-date"/>
+                                <HBox class="entry-times">
+                                    <VBox>
+                                        <Text text="Last Entry:" class="time-label"/>
+                                        <Text text="Today, 8:30 AM" class="time-value"/>
+                                    </VBox>
+                                    <VBox>
+                                        <Text text="Last Exit:" class="time-label"/>
+                                        <Text text="Yesterday, 6:45 PM" class="time-value"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            <Button text="View Check-in Page" type="Default" class="view-button" press="onViewCheckIn"/>
+                        </VBox>
+
+                        <!-- Financial Status Card -->
+                        <VBox class="feature-card financial-card">
+                            <HBox class="card-header">
+                                <Image src="sap-icon://money" height="28px" width="28px" class="feature-icon"/>
+                                <VBox>
+                                    <Title level="H3" text="Financial Status" class="feature-title"/>
+                                    <Text text="View payment history and dues" class="feature-description"/>
+                                </VBox>
+                            </HBox>
+                            <VBox class="financial-info">
+                                <HBox class="payment-status">
+                                    <Image src="sap-icon://status-positive" height="16px" width="16px" class="status-icon"/>
+                                    <Text text="Payment Status: Paid" class="payment-text paid"/>
+                                </HBox>
+                                <Text text="All fees up to date" class="payment-note"/>
+                                <VBox class="fee-breakdown">
+                                    <HBox class="fee-row">
+                                        <Text text="Hostel Fee (Semester 2)" class="fee-label"/>
+                                        <Text text="RM 762.00" class="fee-amount"/>
+                                    </HBox>
+                                    <HBox class="fee-row">
+                                        <Text text="Electric Charges" class="fee-label"/>
+                                        <Text text="RM 15.00" class="fee-amount"/>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+                            <Button text="View Payment History" type="Default" class="view-button payment-button" press="onViewPaymentHistory"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollContainer>
+        </Page>
     </App>
 </mvc:View>
