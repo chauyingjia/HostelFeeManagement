@@ -74,17 +74,36 @@
       },
       "routes": [
         {
-          "name": "RouteView1",
-          "pattern": ":?query:",
+          "name": "home",
+          "pattern": "",
+          "target": [
+            "TargetApp"
+          ]
+        },
+        {
+          "name": "view1",
+          "pattern": "view1",
           "target": [
             "TargetView1"
           ]
         }
       ],
       "targets": {
+        "TargetApp": {
+          "viewType": "XML",
+          "viewName": "App",
+          "viewId": "AppView",
+          "viewLevel": 1,
+          "controlAggregation": "pages",
+          "controlId": "app"
+        },
         "TargetView1": {
-          "id": "View1",
-          "name": "View1"
+          "viewType": "XML",
+          "viewName": "View1",
+          "viewId": "View1",
+          "viewLevel": 2,
+          "controlAggregation": "pages",
+          "controlId": "app"
         }
       }
     },

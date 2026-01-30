@@ -2,7 +2,7 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
-    <Page id="page" title="Financial Status" showNavButton="true" navButtonPress="onNavBack">
+    <Page id="page" title="Hostel Management System">
         <customHeader>
             <Bar id="header" class="header-bar">
                 <contentLeft>
@@ -24,34 +24,34 @@
                     <Text text="Financial Status" class="breadcrumb-current"/>
                 </HBox>
 
-                <!-- Make Payment Button -->
-                <Button text="Make Payment" type="Emphasized" class="make-payment-btn" press="onMakePayment"/>
+                <!-- Make Payment Title
+                <Title text="Make Payment" level="H1" class="make-payment-title"/> -->
 
                 <!-- Outstanding Balance Section -->
                 <VBox class="section">
                     <VBox class="amount-box">
                         <Title level="H2" text="Outstanding Balance" class="section-title"/>
-                        <Title level="H1" text="RM 777.00" class="amount-value"/>
+                        <Title id="outstandingBalance" level="H1" text="RM 777.00" class="amount-value"/>
                     </VBox>
 
                     <!-- Fee Breakdown -->
                     <VBox class="fee-table">
                         <HBox class="fee-header">
                             <Text text="Hostel Fees" class="fee-label"/>
-                            <Text text="RM 762.00" class="fee-value"/>
+                            <Text id="hostelFeeAmount" text="RM 762.00" class="fee-value"/>
                         </HBox>
                         <HBox class="fee-row">
                             <Text text="Electric Charges" class="fee-label"/>
-                            <Text text="RM 15.00" class="fee-value"/>
+                            <Text id="electricAmount" text="RM 15.00" class="fee-value"/>
                         </HBox>
                         <HBox class="fee-total">
                             <Text text="Total" class="fee-label"/>
-                            <Text text="RM 777.00" class="fee-value"/>
+                            <Text id="totalAmount" text="RM 777.00" class="fee-value"/>
                         </HBox>
                     </VBox>
 
                     <!-- Payment Button -->
-                    <Button text="Pay Full Amount (RM 777.00)" type="Emphasized" class="pay-button" width="100%" press="onPayFullAmount"/>
+                    <Button id="payButton" text="Pay Full Amount (RM 777.00)" type="Emphasized" class="pay-button" width="100%" press="onPayFullAmount"/>
                     <Text text="Note: Payment must be made in full amount" class="note-text"/>
                 </VBox>
 
@@ -59,12 +59,12 @@
                 <HBox class="summary-cards">
                     <VBox class="summary-card total-card">
                         <Image src="sap-icon://payment" height="32px" width="32px" class="card-icon"/>
-                        <Text text="RM 777.00" class="card-amount"/>
+                        <Text id="summaryTotalAmount" text="RM 777.00" class="card-amount"/>
                         <Text text="Total Outstanding" class="card-label"/>
                     </VBox>
 
                     <VBox class="summary-card pending-card">
-                        <Text text="1" class="card-amount"/>
+                        <Text id="pendingCount" text="1" class="card-amount"/>
                         <Text text="Pending Payments" class="card-label"/>
                     </VBox>
                 </HBox>
@@ -98,19 +98,19 @@
                                 <Text text="202520261" class="table-cell"/>
                                 <Text text="777.00" class="table-cell amount"/>
                                 <ObjectStatus text="UNPAID" state="Error" class="table-cell status"/>
-                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn"/>
+                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn" press="onViewPaymentDetails"/>
                             </ColumnListItem>
                             <ColumnListItem>
                                 <Text text="202420252" class="table-cell"/>
                                 <Text text="0.00" class="table-cell amount"/>
                                 <ObjectStatus text="PAID" state="Success" class="table-cell status"/>
-                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn"/>
+                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn" press="onViewPaymentDetails"/>
                             </ColumnListItem>
                             <ColumnListItem>
                                 <Text text="202420251" class="table-cell"/>
                                 <Text text="0.00" class="table-cell amount"/>
                                 <ObjectStatus text="PAID" state="Success" class="table-cell status"/>
-                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn"/>
+                                <Button icon="sap-icon://edit" type="Transparent" class="edit-btn" press="onViewPaymentDetails"/>
                             </ColumnListItem>
                         </items>
                     </Table>

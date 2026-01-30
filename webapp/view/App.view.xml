@@ -13,14 +13,6 @@
                     <contentMiddle>
                         <Title text="Hostel Management System Portal" class="page-title"/>
                     </contentMiddle>
-                    <contentRight>
-                        <HBox>
-                            <Image src="sap-icon://user-settings" height="24px" width="24px" class="header-icon"/>
-                            <Image src="sap-icon://message-warning" height="24px" width="24px" class="header-icon"/>
-                            <Image src="sap-icon://bell" height="24px" width="24px" class="header-icon"/>
-                            <Avatar initials="AH" backgroundColor="sap-theme-complementary-1" class="user-avatar"/>
-                        </HBox>
-                    </contentRight>
                 </Bar>
             </customHeader>
             <ScrollContainer height="100%" width="100%" horizontal="false" vertical="true" focusable="false">
